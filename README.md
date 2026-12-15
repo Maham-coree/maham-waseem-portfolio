@@ -8,7 +8,7 @@ A responsive personal portfolio built with HTML, CSS and vanilla JavaScript. It 
 
 ## Live website
 
-https://maham-waseem-portfolio.vercel.app
+https://maham-coree.github.io/maham-waseem-portfolio/
 
 ## About
 
