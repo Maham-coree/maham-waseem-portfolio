@@ -87,6 +87,43 @@
     }, 3200);
   }
 
+  // Interactive hero visual: Orbit, Data and Algebra modes.
+  const visualStage = document.getElementById("hero-visual-stage");
+  const visualTabs = [...document.querySelectorAll("[data-visual-mode]")];
+  const visualContent = {
+    orbit: {
+      label: "MATHEMATICS × DATA × TECHNOLOGY",
+      symbol: 'M<span>W</span>',
+      caption: "THINK WITH CLARITY.<br>BUILD WITH PURPOSE."
+    },
+    data: {
+      label: "INSIGHT THROUGH DATA",
+      symbol: "01<span>↗</span>",
+      caption: "FIND THE PATTERN.<br>MAKE IT MEANINGFUL."
+    },
+    algebra: {
+      label: "LOGIC × STRUCTURE × PROOF",
+      symbol: "∑<span>ƒ(x)</span>",
+      caption: "EXPLORE THE ABSTRACT.<br>BUILD THE POSSIBLE."
+    }
+  };
+  visualTabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+      const mode = tab.dataset.visualMode;
+      const content = visualContent[mode];
+      if (!content || !visualStage) return;
+      visualStage.dataset.mode = mode;
+      document.getElementById("visual-mode-label").textContent = content.label;
+      document.getElementById("visual-mode-symbol").innerHTML = content.symbol;
+      document.getElementById("visual-mode-caption").innerHTML = content.caption;
+      visualTabs.forEach(item => {
+        const active = item === tab;
+        item.classList.toggle("is-active", active);
+        item.setAttribute("aria-pressed", String(active));
+      });
+    });
+  });
+
   // Project category filters.
   const filterButtons = [...document.querySelectorAll("[data-filter]")];
   const projectCards = [...document.querySelectorAll(".project-card[data-category]")];
