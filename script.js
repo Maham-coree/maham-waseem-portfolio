@@ -75,15 +75,17 @@
   }
 
   // Reduced-motion users receive a stable role label instead of a typing effect.
-  const roles = ["Aspiring Software Developer", "Data Analytics Enthusiast", "Technology Explorer"];
+  const roles = ["Aspiring Software Developer", "Data Analyst Enthusiast", "Technology Explorer", "Mathematics Enthusiast"];
   const roleElement = document.getElementById("rotating-role");
   if (roleElement && !reduceMotion) {
     let roleIndex = 0;
     window.setInterval(() => {
       roleIndex = (roleIndex + 1) % roles.length;
+      roleElement.classList.remove("role-changing");
+      void roleElement.offsetWidth;
       roleElement.classList.add("role-changing");
       roleElement.textContent = roles[roleIndex];
-      window.setTimeout(() => roleElement.classList.remove("role-changing"), 180);
+      window.setTimeout(() => roleElement.classList.remove("role-changing"), 620);
     }, 3200);
   }
 
