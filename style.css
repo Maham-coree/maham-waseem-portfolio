@@ -910,3 +910,19 @@ html,body{background:#090810!important;color:#f4efff!important}
  .quick-facts strong{font-size:1.65rem!important}
  .quick-facts span{font-size:.5rem!important;letter-spacing:1px!important}
 }
+
+/* FINAL TYPOGRAPHY + HERO CLEANUP */
+:root{--accent:#bdaaff!important;--accent-dark:#9e83f3!important}
+html,body{font-family:"Manrope",sans-serif!important}
+*,*::before,*::after{font-family:"Manrope",sans-serif!important}
+.quick-facts{display:none!important}
+.hero-role{display:flex;align-items:center;flex-wrap:wrap;gap:0 9px}
+.hero-role .role-divider{color:#77698f}
+.role-word{display:inline-block;position:relative;color:#c7b5ff!important;font-weight:800;text-shadow:0 0 24px rgba(189,170,255,.12);transition:color .25s ease}
+.role-word:after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:2px;border-radius:5px;background:linear-gradient(90deg,#a98cf5,#e2d7ff,transparent);transform-origin:left;animation:roleUnderline 3.6s ease-in-out infinite}
+.role-word.role-changing{animation:roleSwap .62s cubic-bezier(.2,.75,.25,1) both}
+@keyframes roleSwap{0%{opacity:0;transform:translateY(9px);filter:blur(5px)}55%{opacity:1;filter:blur(0)}100%{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes roleUnderline{0%,100%{transform:scaleX(.38);opacity:.6}50%{transform:scaleX(1);opacity:1}}
+.hero-signature,.hero-role,.lead,.hero h1,.section h2,.contact-section h2,.project-content h3,.brand,.skill-card h3,.hero-visual-stage .hero-monogram strong{font-family:"Manrope",sans-serif!important}
+.hero h1,.section h2,.contact-section h2,.project-content h3,.brand,.skill-card h3{letter-spacing:-.055em}
+@media(prefers-reduced-motion:reduce){.role-word,.role-word:after{animation:none!important}}
