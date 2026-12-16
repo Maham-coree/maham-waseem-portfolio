@@ -3,7 +3,7 @@
 
   // Public professional contact address.
   const PORTFOLIO_CONFIG = {
-    email: "mahamchaudhary268@gmail.com"
+    email: "mahamwasim0126@gmail.com"
   };
 
   const year = document.getElementById("year");
