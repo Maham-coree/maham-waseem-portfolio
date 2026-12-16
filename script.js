@@ -1,10 +1,9 @@
 (() => {
   "use strict";
 
-  // Update this one value when you want to show a professional email address.
-  // Leave it empty until you are ready to publish that address.
+  // Public professional contact address.
   const PORTFOLIO_CONFIG = {
-    email: ""
+    email: "mahamchaudhary268@gmail.com"
   };
 
   const year = document.getElementById("year");
@@ -43,12 +42,13 @@
     });
   }
 
-  // Optional email: no invented address and no non-functional contact form.
+  // Show the email action only when a contact address is configured.
   const emailLink = document.getElementById("email-link");
   const emailNote = document.getElementById("email-note");
   if (emailLink && PORTFOLIO_CONFIG.email.trim()) {
     emailLink.href = "mailto:" + PORTFOLIO_CONFIG.email.trim();
     emailLink.hidden = false;
+    emailLink.textContent = PORTFOLIO_CONFIG.email.trim() + " ↗";
     if (emailNote) emailNote.hidden = true;
   }
 
